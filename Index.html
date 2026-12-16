@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<title>Manzanita Store · iPhones</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Manzanita Store: venta de iPhones. Reserva tu modelo por WhatsApp.">
+<style>
+:root{--mute:#6b6b6b;--line:#e2e2e2}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#fff;color:#000;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.5}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none}
+nav{display:flex;gap:20px;align-items:center;font-size:14px}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:#000}
+.btn{display:inline-block;font:600 14px "Helvetica Neue",Arial,sans-serif;padding:12px 22px;border:1px solid #000;border-radius:999px;background:#000;color:#fff;cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{background:#fff;color:#000}
+.btn.ghost{background:#fff;color:#000}.btn.ghost:hover{background:#000;color:#fff}
+.btn.sm{padding:8px 16px;font-size:13px}
+.hero{background:#000;color:#fff;padding:96px 0 88px}
+.hero h1{font-size:clamp(44px,9vw,104px);line-height:.95;letter-spacing:-.04em;font-weight:800;margin:0 0 24px;max-width:11ch}
+.hero p{max-width:46ch;color:#bdbdbd;font-size:18px;margin:0 0 32px}
+.hero .btn{background:#fff;color:#000;border-color:#fff}.hero .btn:hover{background:#000;color:#fff}
+.hero .btn.ghost{background:transparent;color:#fff;margin-left:8px}.hero .btn.ghost:hover{background:#fff;color:#000}
+section{padding:72px 0}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.card:hover{border-color:#000}
+.ph img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block}
+.ph{height:180px;overflow:hidden;border-radius:12px;background:#000;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.ph svg{width:44px;height:80px}
+.card h3{margin:0;font-size:19px;letter-spacing:-.02em}
+.tag{font-size:13px;color:var(--mute)}
+.price{font-size:22px;font-weight:800;margin:8px 0 12px}
+.card .btn{margin-top:auto}
+.empty{color:var(--mute);border:1px dashed var(--line);border-radius:18px;padding:40px;text-align:center}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid #000;padding-top:16px;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.steps li::before{content:counter(s);display:block;font-size:48px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:10px}
+.reserve{background:#000;color:#fff;text-align:center}
+.reserve .num{display:block;font-size:clamp(34px,8vw,72px);font-weight:800;letter-spacing:-.03em;text-decoration:none;margin:12px 0 28px}
+.reserve .btn{background:#fff;color:#000;border-color:#fff}.reserve .btn:hover{background:#000;color:#fff}
+.reserve .btn.ghost{background:transparent;color:#fff;margin-left:8px}.reserve .btn.ghost:hover{background:#fff;color:#000}
+footer{padding:28px 0;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer button{background:none;border:0;color:var(--mute);font:inherit;cursor:pointer;text-decoration:underline;padding:0}
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;border-left:1px solid #000;transform:translateX(100%);transition:transform .25s;z-index:20;overflow-y:auto;padding:20px 20px 28px}
+#panel.open{transform:none}
+#veil{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:15}
+#veil.open{opacity:1;pointer-events:auto}
+#panel h3{margin:24px 0 10px;font-size:15px}
+#panel .top{display:flex;justify-content:space-between;align-items:center}
+#login{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+#login .box{background:#fff;border-radius:18px;padding:26px;width:min(360px,100%)}
+#login h3{margin:0 0 4px;font-size:20px}
+#loginErr{color:#000;font-size:13px;min-height:18px;margin:6px 0 0;font-weight:600}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input,select,textarea{width:100%;font:16px "Helvetica Neue",Arial,sans-serif;padding:11px 12px;border:1px solid #000;border-radius:10px;background:#fff;color:#000}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #000;outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.item button{border:1px solid #000;background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font:13px "Helvetica Neue",Arial,sans-serif}
+.item button:hover{background:#000;color:#fff}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+.dl{background:#000;color:#fff;border-radius:14px;padding:16px;margin-top:22px}
+.dl p{margin:0 0 12px;font-size:13px;color:#ddd}
+.dl .btn{background:#fff;color:#000;border-color:#fff}
+.item{flex-wrap:wrap}
+#rsv{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;padding:0}
+#rsv .box{background:#fff;border-radius:22px 22px 0 0;padding:26px 22px 30px;width:min(520px,100%);max-height:92vh;overflow-y:auto}
+@media(min-width:640px){#rsv{align-items:center;padding:20px}#rsv .box{border-radius:22px}}
+#rsv h3{margin:0;font-size:22px;letter-spacing:-.02em}
+#rsv .pr{color:var(--mute);margin:2px 0 16px}
+#rsv ol{margin:0 0 18px;padding-left:22px;font-size:15px}
+#rsv ol li{margin-bottom:8px}
+#rsv .num{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:0 0 14px}
+#rsv .acts{display:flex;gap:8px;flex-wrap:wrap}
+#rsv .acts .btn{flex:1;min-width:140px}
+.pays{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.pay{border:1px solid #000;border-radius:18px;padding:22px}
+.pay h3{margin:0 0 8px;font-size:22px;letter-spacing:-.02em}
+.pay p{margin:2px 0;font-size:15px;word-break:break-word}
+.pay .m{color:var(--mute);font-size:13px}
+.chk{display:flex;align-items:center;gap:8px;color:#000;font-size:14px;margin:16px 0 4px}
+.chk input{width:auto}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+@media(max-width:640px){nav a.hide{display:none}.hero{padding:64px 0}.hero .btn.ghost,.reserve .btn.ghost{margin:10px 0 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#inicio" id="logo">Manzanita Store</a>
+  <nav><a class="hide" href="#catalogo">Catálogo</a><a class="hide" href="#como-reservar">Cómo reservar</a></nav>
+</div></header>
+
+<main id="inicio">
+<div class="hero"><div class="wrap">
+  <h1 id="tagline"></h1>
+  <p id="intro"></p>
+  <a class="btn" href="#catalogo">Ver catálogo</a><a class="btn ghost" href="#como-reservar">Cómo reservar</a>
+</div></div>
+
+<section id="catalogo"><div class="wrap">
+  <h2>Catálogo</h2>
+  <p class="sub">Precios en <span id="curLabel"></span>. Toca reservar y te atendemos por WhatsApp.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="como-reservar" style="padding-top:0"><div class="wrap">
+  <h2>Cómo reservar</h2>
+  <p class="sub">Cuatro pasos y tu iPhone queda apartado.</p>
+  <ol class="steps" id="steps"></ol>
+</div></section>
+
+<section id="pagos" style="padding-top:0"><div class="wrap">
+  <h2>Medios de pago</h2>
+  <p class="sub">Paga como te sea más fácil.</p>
+  <div class="pays" id="pays"></div>
+</div></section>
+
+<section class="reserve" id="reservas"><div class="wrap">
+  <h2>Número de reservación</h2>
+  <a class="num" id="phoneBig" href="#"></a>
+  <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+  <a class="btn ghost" id="igBtn" href="#" target="_blank" rel="noopener">Instagram</a><a class="btn ghost" id="ttBtn" href="#" target="_blank" rel="noopener">TikTok</a>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span id="foot"></span><span><span id="socials"></span> <button id="adminLink" type="button">Admin</button></span></div></footer>
+
+<div id="login" hidden="">
+  <div class="box" role="dialog" aria-label="Acceso del dueño">
+    <h3>Acceso del dueño</h3>
+    <label for="pw">Clave</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <p id="loginErr"></p>
+    <p style="margin:12px 0 0"><button class="btn sm" id="loginOk" type="button">Entrar</button> <button class="btn sm ghost" id="loginNo" type="button">Cancelar</button></p>
+  </div>
+</div>
+
+<div id="rsv" hidden="">
+  <div class="box" role="dialog" aria-label="Reservar">
+    <h3 id="rsvTitle"></h3>
+    <p class="pr" id="rsvPrice"></p>
+    <strong>Así reservas</strong>
+    <ol id="rsvSteps" style="margin-top:8px"></ol>
+    <p style="margin:0 0 4px;color:#6b6b6b;font-size:13px">Número de reservación</p>
+    <p class="num" id="rsvNum"></p>
+    <p id="rsvPay" style="margin:-6px 0 14px;font-size:13px;color:#6b6b6b"></p>
+    <div class="acts">
+      <a class="btn" id="rsvWa" href="#" target="_blank" rel="noopener">Continuar por WhatsApp</a>
+      <a class="btn ghost" id="rsvCall" href="#">Llamar</a>
+    </div>
+    <p style="margin:14px 0 0;text-align:center"><button class="btn sm ghost" id="rsvClose" type="button">Cerrar</button></p>
+  </div>
+</div>
+
+<div id="veil"></div>
+<aside id="panel" aria-label="Editar tienda" aria-hidden="true" hidden="">
+  <div class="top"><strong style="font-size:20px">Editar tienda</strong><button class="btn sm ghost" id="closeEdit" type="button">Cerrar</button></div>
+
+  <div class="dl">
+    <p>Tus cambios se ven aquí al instante. Para que los vean tus clientes, descarga la página y súbela a tu hosting.</p>
+    <button class="btn sm" id="dlBtn" type="button">Descargar página actualizada</button>
+    <button class="btn sm" id="cpBtn" type="button" style="margin-top:8px">Copiar código de la página</button>
+    <textarea id="cpBox" hidden="" readonly="" aria-label="Código de la página" style="margin-top:10px;height:90px;font:12px monospace"></textarea>
+  </div>
+
+  <h3>Agregar modelo</h3>
+  <label for="fModel">Modelo</label><input id="fModel" placeholder="iPhone 15 Pro">
+  <div class="row">
+    <div><label for="fStor">Almacenamiento</label><input id="fStor" placeholder="256 GB"></div>
+    <div><label for="fPrice">Precio</label><input id="fPrice" type="number" min="0" inputmode="decimal" placeholder="3500"></div>
+  </div>
+  <label for="fCond">Estado</label>
+  <select id="fCond"><option>Nuevo sellado</option><option>Seminuevo</option></select>
+  <label for="fImg">Foto del equipo (opcional)</label><input id="fImg" type="file" accept="image/*">
+  <p style="margin:14px 0 0"><button class="btn sm" id="addBtn" type="button">Agregar modelo</button></p>
+
+  <h3>Modelos actuales</h3>
+  <div id="list"></div>
+
+  <h3>Datos de la tienda</h3>
+  <label for="sName">Nombre</label><input id="sName">
+  <label for="sTag">Título principal</label><input id="sTag">
+  <label for="sIntro">Descripción</label><input id="sIntro">
+  <label for="sPhone">Número de reservación</label><input id="sPhone" inputmode="tel">
+  <label for="sIg">Instagram (usuario o enlace)</label><input id="sIg" placeholder="@manzanitastore">
+  <label for="sTt">TikTok (usuario o enlace)</label><input id="sTt" placeholder="@manzanitastore">
+  <label for="sFb">Facebook (usuario o enlace)</label><input id="sFb" placeholder="manzanitastore">
+  <label for="sCur">Moneda</label><input id="sCur" placeholder="S/">
+  <h3>Medios de pago</h3>
+  <label class="chk"><input type="checkbox" id="yOn"> Aceptar Yape</label>
+  <div class="row"><div><label for="yNum">Número Yape</label><input id="yNum" inputmode="tel"></div><div><label for="yNom">Titular</label><input id="yNom"></div></div>
+  <label class="chk"><input type="checkbox" id="pOn"> Aceptar Plin</label>
+  <div class="row"><div><label for="pNum">Número Plin</label><input id="pNum" inputmode="tel"></div><div><label for="pNom">Titular</label><input id="pNom"></div></div>
+  <label class="chk"><input type="checkbox" id="bOn"> Aceptar transferencia</label>
+  <div class="row"><div><label for="bBank">Banco</label><input id="bBank" placeholder="BCP"></div><div><label for="bNom">Titular</label><input id="bNom"></div></div>
+  <label for="bAcc">Número de cuenta</label><input id="bAcc" inputmode="numeric">
+  <label for="bCci">CCI</label><input id="bCci" inputmode="numeric">
+  <label for="sSteps">Pasos para reservar (uno por línea)</label><textarea id="sSteps"></textarea>
+  <label for="sPass">Nueva clave (déjala vacía para no cambiarla)</label><input id="sPass" type="password" autocomplete="new-password">
+  <p style="margin:14px 0 0"><button class="btn sm" id="saveBtn" type="button">Guardar cambios</button></p>
+</aside>
+<div id="toast" role="status"></div>
+
+<script id="data" type="application/json">{"v":1797463140975,"pass":"11a1wbo08q2","name":"Manzanita Store","tag":"iPhone, sin complicaciones.","intro":"Equipos originales. Elige tu modelo y resérvalo hoy.","phone":"933179790","ig":"","tt":"","fb":"","pay":{"y":{"on":true,"n":"","t":""},"p":{"on":true,"n":"","t":""},"b":{"on":true,"bank":"","acc":"","cci":"","t":""}},"cur":"S/","steps":["Elige el iPhone que quieres en el catálogo.","Toca Reservar o escríbenos al número de reservación por WhatsApp.","Confirmamos disponibilidad y precio contigo.","Coordinamos el pago y la entrega de tu iPhone."],"items":[{"m":"iPhone 15","s":"128 GB","p":2900,"c":"Nuevo sellado"},{"m":"iPhone 15 Pro","s":"256 GB","p":4300,"c":"Nuevo sellado"},{"m":"iPhone 14","s":"128 GB","p":2300,"c":"Seminuevo"},{"m":"iPhone 13","s":"128 GB","p":1700,"c":"Seminuevo"}]}</script>
+<script>
+(function(){
+var KEY='manzanita-store-draft';
+var TEMPLATE=document.documentElement.outerHTML;
+var S;
+try{S=JSON.parse(document.getElementById('data').textContent)}catch(e){S={v:1,pass:'',name:'Manzanita Store',tag:'',intro:'',phone:'933179790',ig:'',cur:'S/',steps:[],items:[]}}
+try{var dr=JSON.parse(localStorage.getItem(KEY)||'null');if(dr&&dr.items&&dr.v>S.v)S=dr}catch(e){}
+if(!S.pay)S.pay={y:{on:true,n:'',t:''},p:{on:true,n:'',t:''},b:{on:true,bank:'',acc:'',cci:'',t:''}};
+function $(i){return document.getElementById(i)}
+function toast(t){var el=$('toast');el.textContent=t;el.classList.add('show');setTimeout(function(){el.classList.remove('show')},2600)}
+function hash(s){var a=0xdeadbeef,b=0x41c6ce57;for(var i=0,c;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36)}
+function digits(v){return String(v||'').replace(/\D/g,'')}
+function fmtPhone(v){var d=digits(v);return d.length===9?d.replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3'):v}
+function igUrl(v){v=(v||'').trim();if(!v)return '';if(/^https:\/\//i.test(v))return v;if(/^http:\/\//i.test(v))return '';return 'https://instagram.com/'+v.replace(/^@/,'')}
+function soc(v,base){v=(v||'').trim();if(!v)return '';if(/^https:\/\//i.test(v))return v;if(/^http:\/\//i.test(v))return '';return base+v.replace(/^@/,'')}
+function wa(msg){var d=digits(S.phone);if(d.length===9)d='51'+d;return 'https://wa.me/'+d+'?text='+encodeURIComponent(msg)}
+function money(n){return S.cur+' '+Number(n).toLocaleString('es-PE')}
+function phoneSvg(){var n='http://www.w3.org/2000/svg';var s=document.createElementNS(n,'svg');s.setAttribute('viewBox','0 0 44 80');
+function r(v,f,st){var e=document.createElementNS(n,'rect');['x','y','width','height','rx'].forEach(function(a,i){e.setAttribute(a,v[i])});e.setAttribute('fill',f);if(st){e.setAttribute('stroke','#fff');e.setAttribute('stroke-width','3')}s.appendChild(e)}
+r([2,2,40,76,9],'none',1);r([15,8,14,4,2],'#fff');return s}
+
+function imgFromFile(f){return new Promise(function(ok,no){
+  if(!f||!/^image\//.test(f.type)){no();return}
+  var fr=new FileReader();
+  fr.onerror=no;
+  fr.onload=function(){var im=new Image();im.onerror=no;im.onload=function(){
+    var m=700,w=im.width,h=im.height,k=Math.min(1,m/Math.max(w,h));
+    var cv=document.createElement('canvas');cv.width=Math.round(w*k);cv.height=Math.round(h*k);
+    var cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(im,0,0,cv.width,cv.height);
+    ok(cv.toDataURL('image/jpeg',0.78))};im.src=fr.result};
+  fr.readAsDataURL(f)})}
+function render(){
+  $('logo').textContent=S.name;document.title=S.name+' · iPhones';
+  $('tagline').textContent=S.tag;$('intro').textContent=S.intro;$('curLabel').textContent=S.cur;
+  $('phoneBig').textContent=fmtPhone(S.phone);$('phoneBig').href='tel:'+digits(S.phone);
+  $('waBtn').href=wa('Hola '+S.name+', quiero reservar un iPhone.');
+  var nets=[['Instagram',igUrl(S.ig)],['TikTok',soc(S.tt,'https://www.tiktok.com/@')],['Facebook',soc(S.fb,'https://facebook.com/')]];
+  var ig=nets[0][1],tt=nets[1][1];
+  $('igBtn').hidden=!ig;if(ig)$('igBtn').href=ig;$('ttBtn').hidden=!tt;if(tt)$('ttBtn').href=tt;
+  var so=$('socials');so.textContent='';
+  nets.forEach(function(n){if(!n[1])return;var a=document.createElement('a');a.href=n[1];a.target='_blank';a.rel='noopener';a.textContent=n[0];a.style.marginRight='14px';so.appendChild(a)});
+  $('foot').textContent='© 2026 '+S.name;
+  var pg=$('pays');pg.textContent='';var any=false;
+  function tile(t,ls){var d=document.createElement('div');d.className='pay';var h=document.createElement('h3');h.textContent=t;d.appendChild(h);
+    ls.forEach(function(l){var p=document.createElement('p');if(l[0]){var m=document.createElement('span');m.className='m';m.textContent=l[0]+' ';p.appendChild(m)}p.appendChild(document.createTextNode(l[1]));d.appendChild(p)});pg.appendChild(d);any=true}
+  var NOD='Pide los datos por WhatsApp al reservar.';
+  [['Yape',S.pay.y],['Plin',S.pay.p]].forEach(function(x){if(!x[1].on)return;var ls=[];if(x[1].n)ls.push(['Número',x[1].n]);if(x[1].t)ls.push(['Titular',x[1].t]);if(!ls.length)ls.push(['',NOD]);tile(x[0],ls)});
+  var bk=S.pay.b;if(bk.on){var lb=[];if(bk.bank)lb.push(['Banco',bk.bank]);if(bk.acc)lb.push(['Cuenta',bk.acc]);if(bk.cci)lb.push(['CCI',bk.cci]);if(bk.t)lb.push(['Titular',bk.t]);if(!lb.length)lb.push(['',NOD]);tile('Transferencia',lb)}
+  $('pagos').hidden=!any;
+  var st=$('steps');st.textContent='';
+  S.steps.forEach(function(t){var li=document.createElement('li');li.textContent=t;st.appendChild(li)});
+  var g=$('grid');g.textContent='';
+  if(!S.items.length){var e=document.createElement('div');e.className='empty';e.textContent='Pronto agregaremos modelos.';g.appendChild(e)}
+  S.items.forEach(function(it){
+    var c=document.createElement('div');c.className='card';
+    var ph=document.createElement('div');ph.className='ph';
+    if(it.i){var im=document.createElement('img');im.src=it.i;im.alt=it.m;im.loading='lazy';ph.appendChild(im)}else{ph.appendChild(phoneSvg())}
+    c.appendChild(ph);
+    var h=document.createElement('h3');h.textContent=it.m;c.appendChild(h);
+    var t=document.createElement('div');t.className='tag';t.textContent=[it.s,it.c].filter(Boolean).join(' · ');c.appendChild(t);
+    var p=document.createElement('div');p.className='price';p.textContent=money(it.p);c.appendChild(p);
+    var a=document.createElement('button');a.type='button';a.className='btn';a.textContent='Reservar';
+    a.onclick=function(){openRsv(it)};c.appendChild(a);
+    g.appendChild(c)});
+}
+render();
+
+function openRsv(it){
+  var nm=it.m+(it.s?' '+it.s:'');
+  $('rsvTitle').textContent=nm;$('rsvPrice').textContent=money(it.p)+(it.c?' · '+it.c:'');
+  var ol=$('rsvSteps');ol.textContent='';
+  S.steps.forEach(function(t){var li=document.createElement('li');li.textContent=t;ol.appendChild(li)});
+  $('rsvNum').textContent=fmtPhone(S.phone);
+  var pn=[];if(S.pay.y.on)pn.push('Yape');if(S.pay.p.on)pn.push('Plin');if(S.pay.b.on)pn.push('Transferencia');$('rsvPay').textContent=pn.length?'Medios de pago: '+pn.join(', '):'';
+  $('rsvWa').href=wa('Hola '+S.name+', quiero reservar el '+nm+' ('+money(it.p)+').');
+  $('rsvCall').href='tel:'+digits(S.phone);
+  $('rsv').hidden=false;$('rsvWa').focus()}
+function closeRsv(){$('rsv').hidden=true}
+$('rsvClose').onclick=closeRsv;
+$('rsv').addEventListener('click',function(e){if(e.target===$('rsv'))closeRsv()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeRsv()});
+var editIdx=-1;
+/* ---- Panel del dueño ---- */
+function persist(){S.v=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Memoria llena. Descarga la página ahora para no perder los cambios.')}}
+function renderList(){var L=$('list');L.textContent='';
+  if(!S.items.length){var n=document.createElement('p');n.className='note';n.textContent='No hay modelos.';L.appendChild(n)}
+  S.items.forEach(function(it,i){
+    var d=document.createElement('div');d.className='item';
+    var sp=document.createElement('span');sp.textContent=it.m+' '+(it.s||'')+' · '+money(it.p);d.appendChild(sp);
+    var bx=document.createElement('span');
+    var f=document.createElement('button');f.type='button';f.textContent=it.i?'Cambiar foto':'Poner foto';
+    f.onclick=function(){var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+      inp.onchange=function(){imgFromFile(inp.files[0]).then(function(u){it.i=u;persist();render();renderList();toast('Foto actualizada')},function(){toast('No se pudo leer la imagen')})};inp.click()};
+    bx.appendChild(f);bx.appendChild(document.createTextNode(' '));
+    var ed=document.createElement('button');ed.type='button';ed.textContent='Editar';
+    ed.onclick=function(){editIdx=i;$('fModel').value=it.m;$('fStor').value=it.s||'';$('fPrice').value=it.p;$('fCond').value=it.c||'Nuevo sellado';$('addBtn').textContent='Guardar modelo';$('panel').scrollTop=0;$('fModel').focus()};
+    bx.appendChild(ed);bx.appendChild(document.createTextNode(' '));
+    var b=document.createElement('button');b.type='button';b.textContent='Quitar';
+    b.onclick=function(){S.items.splice(i,1);persist();render();renderList()};bx.appendChild(b);
+    d.appendChild(bx);L.appendChild(d)})}
+function fillForm(){$('sName').value=S.name;$('sTag').value=S.tag;$('sIntro').value=S.intro;$('sPhone').value=S.phone;$('sIg').value=S.ig;$('sTt').value=S.tt||'';$('sFb').value=S.fb||'';
+  var fy=S.pay.y,fp=S.pay.p,fbk=S.pay.b;
+  $('yOn').checked=!!fy.on;$('yNum').value=fy.n||'';$('yNom').value=fy.t||'';
+  $('pOn').checked=!!fp.on;$('pNum').value=fp.n||'';$('pNom').value=fp.t||'';
+  $('bOn').checked=!!fbk.on;$('bBank').value=fbk.bank||'';$('bAcc').value=fbk.acc||'';$('bCci').value=fbk.cci||'';$('bNom').value=fbk.t||'';$('sCur').value=S.cur;$('sSteps').value=S.steps.join('\n');$('sPass').value=''}
+function openP(){fillForm();renderList();$('panel').hidden=false;requestAnimationFrame(function(){$('panel').classList.add('open');$('veil').classList.add('open')});$('panel').setAttribute('aria-hidden','false')}
+function closeP(){$('panel').classList.remove('open');$('veil').classList.remove('open');$('panel').setAttribute('aria-hidden','true')}
+function buildDoc(){
+  var d=new DOMParser().parseFromString(TEMPLATE,'text/html');
+  d.getElementById('data').textContent=JSON.stringify(S).replace(/</g,'\\u003c');
+  d.getElementById('panel').hidden=true;d.getElementById('login').hidden=true;
+  return '<!DOCTYPE html>\n'+d.documentElement.outerHTML;
+}
+function tryLogin(){
+  if(hash($('pw').value)===S.pass){$('login').hidden=true;$('pw').value='';$('loginErr').textContent='';openP()}
+  else{$('loginErr').textContent='Clave incorrecta.'}
+}
+$('adminLink').onclick=function(){$('login').hidden=false;$('pw').focus()};
+$('loginNo').onclick=function(){$('login').hidden=true;$('pw').value='';$('loginErr').textContent=''};
+$('loginOk').onclick=tryLogin;
+$('pw').addEventListener('keydown',function(e){if(e.key==='Enter')tryLogin()});
+$('closeEdit').onclick=closeP;$('veil').onclick=closeP;
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeP();$('login').hidden=true}});
+$('addBtn').onclick=function(){
+  var m=$('fModel').value.trim(),p=parseFloat($('fPrice').value);
+  if(!m||isNaN(p)){toast('Escribe el modelo y el precio');return}
+  var file=$('fImg').files[0];
+  var add=function(u){var was=editIdx>=0;var it=was?S.items[editIdx]:{};
+    it.m=m;it.s=$('fStor').value.trim();it.p=p;it.c=$('fCond').value;if(u)it.i=u;
+    if(!was)S.items.push(it);editIdx=-1;$('addBtn').textContent='Agregar modelo';
+    persist();render();renderList();
+    $('fModel').value='';$('fStor').value='';$('fPrice').value='';$('fImg').value='';toast(was?'Modelo actualizado':'Modelo agregado')};
+  if(file){imgFromFile(file).then(add,function(){toast('No se pudo leer la imagen')})}else{add()}};
+$('saveBtn').onclick=function(){
+  S.name=$('sName').value.trim()||S.name;S.tag=$('sTag').value.trim();S.intro=$('sIntro').value.trim();
+  S.phone=$('sPhone').value.trim()||S.phone;S.ig=$('sIg').value.trim();S.tt=$('sTt').value.trim();S.fb=$('sFb').value.trim();
+  S.pay={y:{on:$('yOn').checked,n:$('yNum').value.trim(),t:$('yNom').value.trim()},p:{on:$('pOn').checked,n:$('pNum').value.trim(),t:$('pNom').value.trim()},b:{on:$('bOn').checked,bank:$('bBank').value.trim(),acc:$('bAcc').value.trim(),cci:$('bCci').value.trim(),t:$('bNom').value.trim()}};S.cur=$('sCur').value.trim()||S.cur;
+  S.steps=$('sSteps').value.split('\n').map(function(x){return x.trim()}).filter(Boolean);
+  if($('sPass').value){S.pass=hash($('sPass').value);$('sPass').value=''}
+  persist();render();toast('Cambios guardados. Descarga la página para publicarlos.')};
+$('cpBtn').onclick=function(){
+  persist();var h=buildDoc(),ta=$('cpBox');ta.hidden=false;ta.value=h;ta.focus();ta.setSelectionRange(0,h.length);
+  var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  if(ok){toast('Código copiado. Pégalo en GitHub.');return}
+  if(navigator.clipboard){navigator.clipboard.writeText(h).then(function(){toast('Código copiado. Pégalo en GitHub.')},function(){toast('Mantén presionado el recuadro y toca Copiar')})}
+  else{toast('Mantén presionado el recuadro y toca Copiar')}};
+$('dlBtn').onclick=function(){
+  persist();
+  var blob=new Blob([buildDoc()],{type:'text/html'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  toast('Descargado. Sube index.html a tu hosting.')};
+})();
+</script></body></html>
